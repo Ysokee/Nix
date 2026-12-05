@@ -19,7 +19,7 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
 
-      username = "Paul";
+      username = "Robert";
 
       installer = pkgs.writeShellApplication {
         name = "install-nix";
