@@ -10,7 +10,8 @@
     ./system/tailscale.nix
     ./system/thunar.nix
   ]
-  ++ lib.optional (builtins.pathExists ./extra-drives.nix) ./extra-drives.nix;
+  ++ lib.optional (builtins.pathExists ./extra-drives.nix) ./extra-drives.nix
+  ++ lib.optional (builtins.pathExists ./gpu.nix) ./gpu.nix;
 
   nix.settings.experimental-features = [
     "nix-command"

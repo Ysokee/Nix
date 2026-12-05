@@ -263,6 +263,22 @@ if [[ ! -s "$config_target/hardware-configuration.nix" ]]; then
 fi
 write_extra_drives "$config_target/extra-drives.nix"
 
+has_nvidia_gpu() {
+  local dev
+  for dev in /sys/bus/pci/devices/*; do
+    # vendor 0x10de = NVIDIA, class 0x03xxxx = display controller
+    if [[ "$(cat "$dev/vendor")" == 0x10de && "$(cat "$dev/class")" == 0x03* ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+if has_nvidia_gpu; then
+  echo "NVIDIA GPU detected: enabling the NVIDIA driver (system/nvidia.nix)."
+  printf '{\n  imports = [ ./system/nvidia.nix ];\n}\n' > "$config_target/gpu.nix"
+fi
+
 echo
 echo "Swap is active. Building and installing Nix..."
 nixos-install \
